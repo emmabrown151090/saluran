@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Welcome - Join Now</title>
+  <style>
+    :root {
+      --sky: #f9b8d0;
+      --sky2: #f58fb4;
+      --sky-d: #d9487f;
+      --ink: #4a2036;
+      --muted: #8f5c75;
+      --line: #f8cadb;
+      --bg1: #fff3f8;
+      --bg2: #fcd9e8;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      min-height: 100%;
+    }
+
+    body {
+      min-height: 100vh;
+      color: var(--ink);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      font-weight: 500;
+      line-height: 1.4;
+      background: linear-gradient(180deg, var(--bg1), var(--bg2)) fixed;
+      overflow-x: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 10px;
+    }
+
+    .sky {
+      position: fixed;
+      inset: 0 0 auto 0;
+      height: 340px;
+      pointer-events: none;
+      z-index: 0;
+      background: linear-gradient(180deg, #fbc3d9 0%, rgba(251, 195, 217, 0.55) 45%, transparent 100%);
+    }
+
+    .sky i {
+      position: absolute;
+      border-radius: 50%;
+      background: #fff;
+      opacity: 0.55;
+    }
+
+    .sky i:nth-child(1) {
+      width: 150px;
+      height: 46px;
+      left: -40px;
+      top: 70px;
+    }
+
+    .sky i:nth-child(2) {
+      width: 110px;
+      height: 34px;
+      right: -24px;
+      top: 120px;
+    }
+
+    .sky i:nth-child(3) {
+      width: 80px;
+      height: 26px;
+      left: 62%;
+      top: 36px;
+    }
+
+    main {
+      position: relative;
+      z-index: 1;
+      max-width: 420px;
+      width: 100%;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 34px 18px 26px;
+    }
+
+    .card {
+      width: 100%;
+      padding: 78px 20px 22px;
+      margin-top: -62px;
+      border-radius: 26px;
+      background: #fff;
+      border: 1px solid var(--line);
+      text-align: center;
+      box-shadow: 0 14px 36px rgba(217, 72, 127, 0.16);
+      animation: up 0.55s ease both;
+    }
+
+    h1 {
+      margin: 0;
+      font-weight: 800;
+      font-size: clamp(2rem, 9.6vw, 2.55rem);
+      line-height: 1.08;
+      color: var(--ink);
+    }
+
+    h1 span {
+      background: linear-gradient(100deg, #f77fab, #d23f78);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      padding: 14px 18px;
+      margin-top: 16px;
+      border-radius: 15px;
+      border: 0;
+      cursor: pointer;
+      color: #fff;
+      text-decoration: none;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 1.24rem;
+      background: linear-gradient(180deg, #f77fab, #d9487f);
+      box-shadow: 0 8px 18px rgba(217, 72, 127, 0.32);
+      transition: transform 0.15s, box-shadow 0.2s;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+      box-shadow: 0 6px 14px rgba(217, 72, 127, 0.4);
+    }
+
+    /* === LINGKARAN GAMBAR SEMPURNA + CROP === */
+    .ringwrap {
+      width: min(46vw, 170px);
+      height: min(46vw, 170px);   /* paksa tinggi = lebar */
+      border-radius: 50%;
+      padding: 5px;
+      background: #fff;
+      box-shadow: 0 0 0 5px var(--sky2), 0 16px 34px rgba(200, 70, 120, 0.25);
+      position: relative;
+      z-index: 2;
+      animation: up 0.5s ease both;
+      margin-bottom: 6px;
+      flex-shrink: 0;
+      overflow: hidden;           /* kunci bentuk lingkaran */
+    }
+
+    .ring {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      overflow: hidden;           /* crop gambar jadi lingkaran */
+      background: #fde4ee;
+      position: relative;
+    }
+
+    .ring img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;          /* crop proporsional, tidak gepeng */
+      object-position: center;    /* fokus tengah gambar */
+      display: block;
+      border-radius: 50%;
+    }
+
+    .sub {
+      margin: 10px auto;
+      color: var(--muted);
+      font-size: 1.08rem;
+      line-height: 1.35;
+    }
+
+    .on {
+      margin-top: 16px;
+      color: var(--muted);
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .on b {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--sky-d);
+      margin-right: 4px;
+      animation: pulse 1.8s infinite;
+    }
+
+    @keyframes pulse {
+      0% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.6; transform: scale(0.85); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+
+    .fine {
+      margin-top: 12px;
+      color: #a07389;
+      font-size: 0.86rem;
+      text-align: center;
+      line-height: 1.4;
+    }
+
+    @keyframes up {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: none;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="sky">
+    <i></i>
+    <i></i>
+    <i></i>
+  </div>
+
+  <main>
+    <div class="ringwrap">
+      <div class="ring">
+        <img 
+          src="https://drive.google.com/thumbnail?id=1Lv4fUk8qAgKnas1vu1ZW9brCIxQghAVh&sz=w2000" 
+          alt="Profile" 
+          width="170" 
+          height="170"
+          referrerpolicy="no-referrer"
+          loading="eager"
+        >
+      </div>
+    </div>
+
+    <section class="card">
+      <h1>Welcome <span>👋</span></h1>
+      <p class="sub">Your private collection is just one tap away.</p>
+
+      <a class="btn" href="https://t.me/videycovirall" target="_blank" rel="noopener noreferrer">
+        Join Our Channel
+      </a>
+    </section>
+
+    <div class="on">
+      <b></b> Online
+    </div>
+    <div class="fine">
+      @2026
+    </div>
+  </main>
+</body>
+</html>
